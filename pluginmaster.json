@@ -1,11 +1,11 @@
 [
   {
     "Author": "AE",
-    "Name": "AEAssist4 · 机工士测试版",
+    "Name": "AEAssist4 · 武士测试版",
     "InternalName": "AEAssist4",
-    "AssemblyVersion": "1.7.0.2",
-    "Description": "基于 AEAssist4 1.7.0.1 卡顿测试版，加入机工士 PR #318。调整满热时超荷的使用时机，为后续野火预留热量和插槽，并减少钻头满层等待。请勿与正式版同时启用。",
-    "Punchline": "测试机工士野火与超荷配合、钻头满层和转场留热。",
+    "AssemblyVersion": "1.7.0.3",
+    "Description": "测试武士心眼和天眼通的实伤学习、牵制接续与诊断日志。单测自保时请开启「自动减伤」，关闭「天眼剑气」。保留 1.7.0.2 的机工士调整和卡顿修复。请勿与正式版同时启用。",
+    "Punchline": "测试武士心眼和天眼通，日志可区分自保与赚剑气。",
     "RepoUrl": "https://github.com/leahana/AEAssist-Samurai-Preview/tree/host-preview",
     "IconUrl": "https://raw.githubusercontent.com/AEAssistDev/AEAssist/main/src/AEAssist4/images/icon.png",
     "ApplicableVersion": "any",
@@ -21,10 +21,10 @@
     "CanUnloadAsync": false,
     "LoadPriority": 0,
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/leahana/AEAssist-Samurai-Preview/b231d70caa867981136f6c357259c9eb2c68fcd5/AEAssist4.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/leahana/AEAssist-Samurai-Preview/b231d70caa867981136f6c357259c9eb2c68fcd5/AEAssist4.zip",
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/leahana/AEAssist-Samurai-Preview/b231d70caa867981136f6c357259c9eb2c68fcd5/AEAssist4.zip",
-    "LastUpdate": 1798461335,
-    "Changelog": "加入机工士 PR #318，调整满热时的超荷时机，为后续野火预留热量和插槽，减少钻头满层等待。保留 1.7.0.1 的切职业、进出副本和副本流程卡顿修复。"
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/leahana/AEAssist-Samurai-Preview/3d9bd168d038d734224d23a793ab27db9e81d213/AEAssist4.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/leahana/AEAssist-Samurai-Preview/3d9bd168d038d734224d23a793ab27db9e81d213/AEAssist4.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/leahana/AEAssist-Samurai-Preview/3d9bd168d038d734224d23a793ab27db9e81d213/AEAssist4.zip",
+    "LastUpdate": 1798463080,
+    "Changelog": "适配武士心眼和天眼通的实伤学习、牵制接续与诊断日志。单独测试自保时，请打开「自动减伤」并关闭「天眼剑气」。保留机工士改动和卡顿修复。"
   }
 ]
