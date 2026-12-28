@@ -1,11 +1,11 @@
 [
   {
     "Author": "AE",
-    "Name": "AEAssist4 · 卡顿测试版",
+    "Name": "AEAssist4 · 机工士测试版",
     "InternalName": "AEAssist4",
-    "AssemblyVersion": "1.7.0.1",
-    "Description": "基于 AEAssist4 1.7.0 的独立测试版。复用已校验的内置内容包，减少切职业、进出副本、打开副本流程时的停顿。首次加载仍可能短暂停顿。请勿与正式版同时启用。",
-    "Punchline": "测试切换职业、进出副本和打开副本流程时的卡顿。",
+    "AssemblyVersion": "1.7.0.2",
+    "Description": "基于 AEAssist4 1.7.0.1 卡顿测试版，加入机工士 PR #318。调整满热时超荷的使用时机，为后续野火预留热量和插槽，并减少钻头满层等待。请勿与正式版同时启用。",
+    "Punchline": "测试机工士野火与超荷配合、钻头满层和转场留热。",
     "RepoUrl": "https://github.com/leahana/AEAssist-Samurai-Preview/tree/host-preview",
     "IconUrl": "https://raw.githubusercontent.com/AEAssistDev/AEAssist/main/src/AEAssist4/images/icon.png",
     "ApplicableVersion": "any",
@@ -21,10 +21,10 @@
     "CanUnloadAsync": false,
     "LoadPriority": 0,
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/leahana/AEAssist-Samurai-Preview/7a964290dd9c5519a47c2dd0a5f8163c2fce8f55/AEAssist4.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/leahana/AEAssist-Samurai-Preview/7a964290dd9c5519a47c2dd0a5f8163c2fce8f55/AEAssist4.zip",
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/leahana/AEAssist-Samurai-Preview/7a964290dd9c5519a47c2dd0a5f8163c2fce8f55/AEAssist4.zip",
-    "LastUpdate": 1798455270,
-    "Changelog": "减少切换职业、进出副本、加载时间轴与打开副本流程时的重复整包校验。首次加载仍可能有短暂停顿。"
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/leahana/AEAssist-Samurai-Preview/b231d70caa867981136f6c357259c9eb2c68fcd5/AEAssist4.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/leahana/AEAssist-Samurai-Preview/b231d70caa867981136f6c357259c9eb2c68fcd5/AEAssist4.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/leahana/AEAssist-Samurai-Preview/b231d70caa867981136f6c357259c9eb2c68fcd5/AEAssist4.zip",
+    "LastUpdate": 1798461335,
+    "Changelog": "加入机工士 PR #318，调整满热时的超荷时机，为后续野火预留热量和插槽，减少钻头满层等待。保留 1.7.0.1 的切职业、进出副本和副本流程卡顿修复。"
   }
 ]
