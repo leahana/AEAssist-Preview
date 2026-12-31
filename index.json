@@ -11,6 +11,28 @@
         1
       ],
       "previous": null
+    },
+    "acr/1.8.4.0/MachinistAI": {
+      "tag": "preview-52961400164-1",
+      "version": "1.8.4.0",
+      "sourceSha": "3e9a5ffda940abf0bf9ad4ae9ae0d2aeb56d77e5",
+      "repo": "leahana/AEAssist",
+      "order": [
+        6,
+        1
+      ],
+      "previous": null
+    },
+    "acr/1.8.4.0/SamuraiAI": {
+      "tag": "preview-52961400164-1",
+      "version": "1.8.4.0",
+      "sourceSha": "3e9a5ffda940abf0bf9ad4ae9ae0d2aeb56d77e5",
+      "repo": "leahana/AEAssist",
+      "order": [
+        6,
+        1
+      ],
+      "previous": null
     }
   }
 }

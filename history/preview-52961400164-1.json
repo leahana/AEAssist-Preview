@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "plan": {
+    "repo": "leahana/AEAssist",
+    "ref": "main",
+    "sourceSha": "3e9a5ffda940abf0bf9ad4ae9ae0d2aeb56d77e5",
+    "controlSha": "deb46c9ce1f9e6c0da2986754333ff5bffe2a352",
+    "mode": "acr",
+    "jobs": [
+      "MachinistAI",
+      "SamuraiAI"
+    ],
+    "target": {
+      "repo": "AEAssistDev/AEAssist",
+      "sha": "1efaec6730f6689090a57d84e5a22ac2063db793",
+      "version": "1.8.4.0",
+      "tag": "v1.8.4",
+      "assetRepo": "AEAssistDev/AEAssist",
+      "sha256": "424606c5fa8669794e186adb8120a4e9276e7c7b18edf92f2a3e8b1c0efd23a8",
+      "size": 16106956
+    },
+    "notes": "独立职业渠道首轮验收。仅适用 AE 1.8.4.0，验证武士与机工士的独立加载和还原。",
+    "tag": "preview-52961400164-1",
+    "runNumber": 6,
+    "share": true
+  },
+  "version": "1.8.4.0",
+  "base": "1.7.0",
+  "jobs": [
+    "MachinistAI",
+    "SamuraiAI"
+  ],
+  "created": 1798718798,
+  "runtime": {
+    "mode": "acr",
+    "jobs": [
+      "MachinistAI",
+      "SamuraiAI"
+    ],
+    "checks": 3,
+    "hostVersion": "1.8.4.0",
+    "rotations": 2
+  },
+  "mockContentId": false,
+  "dalamud": {
+    "source": "26-12-30-02",
+    "fingerprint": "4e3667c16bfae362e389cb0fc24d2de6a8373b3bec083b8eb343b25dfaa6353e",
+    "sha256": "c898c9db979dd003e1c0acd215776399c65064413846274483d82da741cd2fb6"
+  },
+  "files": {
+    "acr-MachinistAI.json": {
+      "size": 416,
+      "sha256": "bf28ab58df70e16ea6cee8e97ddf9523744cd14f859928670475fd527ec57e91"
+    },
+    "acr-SamuraiAI.json": {
+      "size": 412,
+      "sha256": "a839d215a252c7e1b55915970ce70792a8f8579ae353f5ae2f6f5395df23013c"
+    },
+    "Install-AcrPreview.ps1": {
+      "size": 15504,
+      "sha256": "417af89e4b938d8689458f29d545aa98a7908e4fe6c65c303d515997fa3fca6b"
+    },
+    "LICENSE": {
+      "size": 1498,
+      "sha256": "6cf63aca7735511f00f2d89ec73513be495cc12aa67ef4979dd2f706160ed66b"
+    },
+    "MachinistAI.zip": {
+      "size": 139549,
+      "sha256": "8a8bb1cb90829a44e77180e232de6b58683612604543cccf0fca78cbca74d8c5"
+    },
+    "SamuraiAI.zip": {
+      "size": 131682,
+      "sha256": "5d2176e74f22f49b985dabefa7b576311ef4ed7f6eb4f92dce76899cb82bbf09"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "kind": "acr",
+  "job": "MachinistAI",
+  "sourceSha": "3e9a5ffda940abf0bf9ad4ae9ae0d2aeb56d77e5",
+  "contractVersion": 3,
+  "target": "1.8.4.0",
+  "tag": "preview-52961400164-1",
+  "url": "https://github.com/leahana/AEAssist-Preview/releases/download/preview-52961400164-1/MachinistAI.zip",
+  "size": 139549,
+  "sha256": "8a8bb1cb90829a44e77180e232de6b58683612604543cccf0fca78cbca74d8c5"
+}

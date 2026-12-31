@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "kind": "acr",
+  "job": "SamuraiAI",
+  "sourceSha": "3e9a5ffda940abf0bf9ad4ae9ae0d2aeb56d77e5",
+  "contractVersion": 3,
+  "target": "1.8.4.0",
+  "tag": "preview-52961400164-1",
+  "url": "https://github.com/leahana/AEAssist-Preview/releases/download/preview-52961400164-1/SamuraiAI.zip",
+  "size": 131682,
+  "sha256": "5d2176e74f22f49b985dabefa7b576311ef4ed7f6eb4f92dce76899cb82bbf09"
+}
