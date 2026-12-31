@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "plan": {
+    "repo": "AEAssistDev/AEAssist",
+    "ref": "0e88b71a6c8bcd95e56f50fe1b3870091381561c",
+    "sourceSha": "0e88b71a6c8bcd95e56f50fe1b3870091381561c",
+    "controlSha": "deb46c9ce1f9e6c0da2986754333ff5bffe2a352",
+    "mode": "host",
+    "jobs": [],
+    "target": null,
+    "notes": "通用测试源首轮验收。检查主窗口、模块切换、战斗面板和内置职业加载。请先备份配置并还原外部测试包。",
+    "tag": "preview-52961399408-1",
+    "runNumber": 5,
+    "share": true
+  },
+  "version": "1.8.4.51",
+  "base": "1.8.4",
+  "jobs": [
+    "AstrologianAI",
+    "BardAI",
+    "BaseClassAI",
+    "BeastmasterAI",
+    "BlackMageAI",
+    "BlueMageAI",
+    "DancerAI",
+    "DarkKnightAI",
+    "DragoonAI",
+    "GunbreakerAI",
+    "MachinistAI",
+    "MonkAI",
+    "NinjaAI",
+    "PaladinAI",
+    "PictomancerAI",
+    "ReaperAI",
+    "RedMageAI",
+    "SageAI",
+    "SamuraiAI",
+    "ScholarAI",
+    "SummonerAI",
+    "ViperAI",
+    "WarriorAI",
+    "WhiteMageAI"
+  ],
+  "created": 1798718776,
+  "runtime": {
+    "mode": "host",
+    "jobs": [
+      "AstrologianAI",
+      "BardAI",
+      "BaseClassAI",
+      "BeastmasterAI",
+      "BlackMageAI",
+      "BlueMageAI",
+      "DancerAI",
+      "DarkKnightAI",
+      "DragoonAI",
+      "GunbreakerAI",
+      "MachinistAI",
+      "MonkAI",
+      "NinjaAI",
+      "PaladinAI",
+      "PictomancerAI",
+      "ReaperAI",
+      "RedMageAI",
+      "SageAI",
+      "SamuraiAI",
+      "ScholarAI",
+      "SummonerAI",
+      "ViperAI",
+      "WarriorAI",
+      "WhiteMageAI"
+    ],
+    "checks": 25,
+    "hostVersion": "1.8.4.51",
+    "rotations": 32
+  },
+  "mockContentId": false,
+  "dalamud": {
+    "source": "26-12-30-02",
+    "fingerprint": "4e3667c16bfae362e389cb0fc24d2de6a8373b3bec083b8eb343b25dfaa6353e",
+    "sha256": "c898c9db979dd003e1c0acd215776399c65064413846274483d82da741cd2fb6"
+  },
+  "files": {
+    "AEAssist4.zip": {
+      "size": 16259263,
+      "sha256": "be3941c9b52c61abac8748c77716cebcca473f6584c3b7a87f7a4a5a8cdf8f4b"
+    },
+    "LICENSE": {
+      "size": 1498,
+      "sha256": "6cf63aca7735511f00f2d89ec73513be495cc12aa67ef4979dd2f706160ed66b"
+    },
+    "pluginmaster.json": {
+      "size": 1807,
+      "sha256": "570b6182ca38c24ed97357dbed3ad81d5bcb0122cf6b593f22c7a0506699042b"
+    }
+  }
+}

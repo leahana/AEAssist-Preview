@@ -1,0 +1,30 @@
+[
+  {
+    "Author": "AE",
+    "InternalName": "AEAssist4",
+    "AssemblyVersion": "1.8.4.51",
+    "DalamudApiLevel": 15,
+    "ApplicableVersion": "any",
+    "Tags": [
+      "AE",
+      "AEAssist"
+    ],
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "Name": "AEAssist4 · 临时测试版",
+    "RepoUrl": "https://github.com/leahana/AEAssist-Preview",
+    "AcceptsFeedback": false,
+    "Punchline": "临时测试版，请备份配置并停用其他 AEAssist4 来源。",
+    "Description": "AEAssistDev/AEAssist @ 0e88b71a6c · preview-52961399408-1\n通用测试源首轮验收。检查主窗口、模块切换、战斗面板和内置职业加载。请先备份配置并还原外部测试包。\n与正式版共用插件标识。切换来源时保留配置重装，先还原外部职业测试包。",
+    "IconUrl": "https://raw.githubusercontent.com/AEAssistDev/AEAssist/0e88b71a6c8bcd95e56f50fe1b3870091381561c/src/AEAssist4/images/icon.png",
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "DownloadLinkInstall": "https://github.com/leahana/AEAssist-Preview/releases/download/preview-52961399408-1/AEAssist4.zip",
+    "DownloadLinkUpdate": "https://github.com/leahana/AEAssist-Preview/releases/download/preview-52961399408-1/AEAssist4.zip",
+    "DownloadLinkTesting": "https://github.com/leahana/AEAssist-Preview/releases/download/preview-52961399408-1/AEAssist4.zip",
+    "Changelog": "AEAssistDev/AEAssist @ 0e88b71a6c · preview-52961399408-1\n通用测试源首轮验收。检查主窗口、模块切换、战斗面板和内置职业加载。请先备份配置并还原外部测试包。\n与正式版共用插件标识。切换来源时保留配置重装，先还原外部职业测试包。",
+    "LastUpdate": 1798718776
+  }
+]

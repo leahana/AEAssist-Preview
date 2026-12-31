@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "channels": {
+    "host": {
+      "tag": "preview-52961399408-1",
+      "version": "1.8.4.51",
+      "sourceSha": "0e88b71a6c8bcd95e56f50fe1b3870091381561c",
+      "repo": "AEAssistDev/AEAssist",
+      "order": [
+        5,
+        1
+      ],
+      "previous": null
+    }
+  }
+}
