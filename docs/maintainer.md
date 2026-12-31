@@ -23,12 +23,34 @@ NinjaAI, PaladinAI, PictomancerAI, ReaperAI, RedMageAI, SageAI
 SamuraiAI, ScholarAI, SummonerAI, ViperAI, WarriorAI, WhiteMageAI
 ```
 
+## 快速复用
+
+以下是首轮验收的实例，具体版本固定在各自的发布页。之后的固定源版本请看 [channels/index.json](https://github.com/leahana/AEAssist-Preview/blob/channels/index.json)。
+
+| 任务 | 参数 | 结果 |
+|---|---|---|
+| 主仓独立武士和机工士，搭配上游正式版 | `leahana` · `main` · `acr` · `SamuraiAI,MachinistAI` · `v1.8.4` | [仅适用 1.8.4.0](https://github.com/leahana/AEAssist-Preview/releases/tag/preview-52961400164-1) |
+| 上游底层、界面和全部内置职业 | `upstream` · `0e88b71a6c8bcd95e56f50fe1b3870091381561c` · `host` | [整包 1.8.4.51](https://github.com/leahana/AEAssist-Preview/releases/tag/preview-52961399408-1) |
+| 主仓独立武士，搭配上一行的预览宿主 | `leahana` · `main` · `acr` · `SamuraiAI` · `preview-52961399408-1` | [配套 1.8.4.51 的构建记录](https://github.com/leahana/AEAssist-Preview/actions/runs/52962140093)，仅构建，未创建预发布 |
+
+也可用已登录的 GitHub CLI 在任意目录执行。下列两条命令任选一条，默认只构建。需要单次链接时把 `share=false` 改为 `share=true`。
+
+```powershell
+# 主仓的两个职业，针对最新上游正式版
+gh workflow run build-preview.yml -R leahana/AEAssist-Preview --ref main -f source=leahana -f ref=main -f mode=acr -f "jobs=SamuraiAI,MachinistAI" -f target=latest -f share=false
+
+# 上游最新主分支整包
+gh workflow run build-preview.yml -R leahana/AEAssist-Preview --ref main -f source=upstream -f ref=main -f mode=host -f share=false
+```
+
 ## 分享与固定渠道
 
 1. 首轮用 `share` 生成单次预发布。标签格式为 `preview-<GitHub run ID>-<run attempt>`。把发布页发给测试者，按页面说明使用职业助手的 `-Tag` 或整包的固定版本链接。发布 Tag 指向构建脚本提交，AE 来源提交见 `build.json`。
 2. 验收后，在 [Promote preview](https://github.com/leahana/AEAssist-Preview/actions/workflows/promote-preview.yml) 输入标签。默认仅预演，核对变更路径后取消 `dry_run` 再执行。脚本会以成功运行的 `Share / SHA256` 作业名校验 `build.json`，并逐项比对附件。早期构建改用 Actions 原始归档核验，过期后需重新构建。公开分享和更新固定源都由仓库所有者手动触发。
 3. 复查 [channels/index.json](https://github.com/leahana/AEAssist-Preview/blob/channels/index.json) 及运行摘要。整包只更新 `host/pluginmaster.json`，职业只更新 `acr/<四段宿主版本>/<职业>.json`，本次所有变更一次提交。缓存刷新前旧地址可能短暂返回上次的清单。
-4. 旧任务不能覆盖新任务。升级时版本的前三段取源码的 `version.json`，第四段是构建工作流序号乘 10 再加本次尝试次数。第 10 次重试前请新建一次运行，序号达到上限前需调整版本策略。分享失败后请重新运行**所有作业**，避免复用旧尝试的校验记录。
+4. 旧任务不能覆盖新任务。升级时版本的前三段取源码的 `version.json`，第四段是构建工作流序号乘 10 再加本次尝试次数。第 10 次重试前请新建一次运行，序号达到上限前需调整版本策略。
+
+**分享失败时**，先检查该次运行和 Releases 中是否已有同名预发布或草稿。如果创建 Release 返回 `HTTP 403`，检查分享任务是否有 `Contents: write`，以及运行期间测试仓的工作流文件是否改变。首轮验收时工作流有更新，从最新 `main` 重新发起 **Build preview** 后分享成功，无需扩大权限。复现相同的 AE 代码时，`ref` 填原 `build.json` 中的 `plan.sourceSha`，独立包再填原 `plan.target.tag`。不要只重跑失败的发布作业，每次尝试的标签和校验记录必须匹配。
 
 **撤回和清理**。需切回上一职业包时，按索引的 `previous` 标签单独安装，或执行助手的 `Restore`。想让整个渠道退回旧逻辑，重新构建旧 SHA，校验后再推广。整包跨基线降级被禁止，可分享单次链接并保留配置重装。运行 `python -X utf8 scripts/distribution.py cleanup-preview` 只列出待人工复核的旧版，不会删除文件。请同时确认没有人在使用单次链接。
 

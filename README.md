@@ -12,6 +12,8 @@
 
 [查看当前渠道和上一个版本](https://github.com/leahana/AEAssist-Preview/blob/channels/index.json) · [发起构建](https://github.com/leahana/AEAssist-Preview/actions/workflows/build-preview.yml) · [更新固定渠道](https://github.com/leahana/AEAssist-Preview/actions/workflows/promote-preview.yml)
 
+**自己发起测试时**，在 [Build preview](https://github.com/leahana/AEAssist-Preview/actions/workflows/build-preview.yml) 点 **Run workflow**，工作流分支保持 `main`。用 `source` 和 `ref` 选择已推送的 AE 源码。测职业选 `acr`，填写职业名和测试者的宿主版本。测底层或 UI 选 `host`。默认只构建，勾选 `share` 才生成可分享的单次链接。验收后再用 [Promote preview](https://github.com/leahana/AEAssist-Preview/actions/workflows/promote-preview.yml) 更新固定源。[参数示例与命令](docs/maintainer.md)
+
 ## 独立 ACR
 
 先确认已安装的 **AE 四段版本** 和 **数据根目录**。例如正式版 1.8.4 对应 1.8.4.0。独立包只用于指定版本。没有对应清单时先联系测试发起人，不要改版本号强装。
