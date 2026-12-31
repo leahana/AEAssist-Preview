@@ -74,6 +74,8 @@ jobs:
     needs: resolve
     runs-on: windows-2025
     timeout-minutes: 35
+    outputs:
+      manifest: ${{ steps.verify.outputs.manifest }}
     env:
       BUILD_PLAN: ${{ needs.resolve.outputs.plan }}
     steps:
@@ -118,6 +120,7 @@ jobs:
       - name: Build and exercise the actual DLLs
         run: python scripts/build.py --source source --runtime runtime
       - name: Verify ZIPs, manifests and hashes
+        id: verify
         run: python scripts/verify.py dist
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -128,6 +131,7 @@ jobs:
           compression-level: 0
 
   publish:
+    name: Share / ${{ needs.build.outputs.manifest }}
     needs: [resolve, build]
     if: inputs.share && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
     runs-on: ubuntu-latest
@@ -150,4 +154,5 @@ jobs:
         env:
           BUILD_PLAN: ${{ needs.resolve.outputs.plan }}
           GH_TOKEN: ${{ github.token }}
+          EXPECTED_MANIFEST: ${{ needs.build.outputs.manifest }}
         run: python scripts/distribution.py publish --directory dist

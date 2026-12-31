@@ -26,7 +26,7 @@ SamuraiAI, ScholarAI, SummonerAI, ViperAI, WarriorAI, WhiteMageAI
 ## 分享与固定渠道
 
 1. 首轮用 `share` 生成单次预发布。标签格式为 `preview-<GitHub run ID>-<run attempt>`。把发布页发给测试者，按页面说明使用职业助手的 `-Tag` 或整包的固定版本链接。发布 Tag 指向构建脚本提交，AE 来源提交见 `build.json`。
-2. 验收后，在 [Promote preview](https://github.com/leahana/AEAssist-Preview/actions/workflows/promote-preview.yml) 输入标签。默认仅预演，核对变更路径后取消 `dry_run` 再执行。公开分享和更新固定源都由仓库所有者手动触发。
+2. 验收后，在 [Promote preview](https://github.com/leahana/AEAssist-Preview/actions/workflows/promote-preview.yml) 输入标签。默认仅预演，核对变更路径后取消 `dry_run` 再执行。脚本会以成功运行的 `Share / SHA256` 作业名校验 `build.json`，并逐项比对附件。早期构建改用 Actions 原始归档核验，过期后需重新构建。公开分享和更新固定源都由仓库所有者手动触发。
 3. 复查 [channels/index.json](https://github.com/leahana/AEAssist-Preview/blob/channels/index.json) 及运行摘要。整包只更新 `host/pluginmaster.json`，职业只更新 `acr/<四段宿主版本>/<职业>.json`，本次所有变更一次提交。缓存刷新前旧地址可能短暂返回上次的清单。
 4. 旧任务不能覆盖新任务。升级时版本的前三段取源码的 `version.json`，第四段是构建工作流序号乘 10 再加本次尝试次数。第 10 次重试前请新建一次运行，序号达到上限前需调整版本策略。分享失败后请重新运行**所有作业**，避免复用旧尝试的校验记录。
 

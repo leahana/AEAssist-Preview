@@ -162,6 +162,41 @@ class Channels(unittest.TestCase):
             d.promote("preview-101-1", True)
             update.assert_not_called()
 
+    def test_changed_publication_rejected_even_with_matching_release_digests(self):
+        plan = {**self.build(1)["plan"], "controlSha": "c"*40}
+        run = {"event": "workflow_dispatch", "conclusion": "success", "run_number": 1,
+               "run_attempt": 1, "path": ".github/workflows/build-preview.yml",
+               "head_branch": "main", "head_sha": "c"*40}
+        c.save(self.root / "build.json", {"jobs": ["SamuraiAI"]})
+        job = {"name": "Share / " + c.sha256(self.root / "build.json"), "conclusion": "success"}
+        with patch("distribution.api", side_effect=[run, {"jobs": [job]}]):
+            d.check_origin(plan, self.root)
+        c.save(self.root / "build.json", {"jobs": ["BardAI"]})
+        with patch("distribution.api", side_effect=[run, {"jobs": [job]}]), self.assertRaisesRegex(ValueError, "differs"):
+            d.check_origin(plan, self.root)
+
+    def test_first_generation_archives_require_matching_original_metadata(self):
+        plan = {**self.build(1)["plan"], "controlSha": "d"*40}
+        run = {"event": "workflow_dispatch", "conclusion": "success", "run_number": 1,
+               "run_attempt": 1, "path": ".github/workflows/build-preview.yml",
+               "head_branch": "main", "head_sha": "d"*40}
+        archive = self.root / "original.zip"
+        with zipfile.ZipFile(archive, "w") as z:
+            z.writestr("build.json", b"{}")
+        artifact = {"id": 42, "name": plan["tag"], "expired": False,
+                    "digest": "sha256:" + c.sha256(archive), "size_in_bytes": archive.stat().st_size}
+        def download(*_, stdout, **kw):
+            stdout.write(archive.read_bytes())
+        for metadata in (b"{}", b"changed"):
+            (self.root / "build.json").write_bytes(metadata)
+            with patch("distribution.api", side_effect=[run, {"jobs": []}, {"artifacts": [artifact]}]), \
+                 patch("distribution.subprocess.run", side_effect=download):
+                if metadata == b"{}":
+                    d.check_origin(plan, self.root)
+                else:
+                    with self.assertRaisesRegex(ValueError, "differs"):
+                        d.check_origin(plan, self.root)
+
 
 if __name__ == "__main__":
     unittest.main()

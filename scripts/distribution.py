@@ -10,6 +10,7 @@ import subprocess
 import tempfile
 import time
 import urllib.request
+import zipfile
 
 from common import (HASH, RAW, REPO, ROOT, SHA, TAG, WEB, api, check_control, dump, match,
                     read, release_url, require, sha256)
@@ -69,6 +70,8 @@ def publish(directory, plan):
             and plan["controlSha"] == os.environ["GITHUB_SHA"]
             and plan["runNumber"] == int(os.environ["GITHUB_RUN_NUMBER"]), "Wrong workflow run")
     data = validate(directory, plan, shared=True)
+    require(sha256(directory / "build.json") == os.environ["EXPECTED_MANIFEST"],
+            "Different build metadata than the Windows job")
     label = "整包" if plan["mode"] == "host" else "ACR " + ", ".join(data["jobs"][:3])
     title = f"AEAssist {data['version']} · {label} · {plan['sourceSha'][:9]}"
     notes = summary(data, True)
@@ -87,7 +90,7 @@ def publish(directory, plan):
     report(notes)
 
 
-def check_origin(plan):
+def check_origin(plan, directory):
     _, run, attempt = plan["tag"].split("-")
     r = api(f"{BASE}/actions/runs/{run}/attempts/{attempt}")
     require(r["event"] == "workflow_dispatch" and r["conclusion"] == "success"
@@ -95,6 +98,30 @@ def check_origin(plan):
             and r["head_branch"] == "main" and r["head_sha"] == plan["controlSha"]
             and r["run_number"] == plan["runNumber"] and r["run_attempt"] == int(attempt),
             "Only successful Build preview runs from main can be promoted")
+    manifest = sha256(directory / "build.json")
+    # The completed job's display name is independent of mutable Release assets.
+    jobs = api(f"{BASE}/actions/runs/{run}/attempts/{attempt}/jobs")["jobs"]
+    receipts = [j["name"][8:] for j in jobs if j["name"].startswith("Share / ")
+                and j["conclusion"] == "success"]
+    if receipts:
+        require(receipts == [manifest], "Release differs from the original verified build")
+        return
+    # First-generation snapshots: compare against the original Actions archive.
+    artifacts = api(f"{BASE}/actions/runs/{run}/artifacts")["artifacts"]
+    available = [a for a in artifacts if not a["expired"] and a["name"] == plan["tag"]]
+    require(len(available) == 1, "Original artifact unavailable. Run Build preview again.")
+    artifact, = available
+    require(0 < artifact["size_in_bytes"] < 120 * 1024**2, "Unusual artifact size")
+    with tempfile.TemporaryDirectory() as temp:
+        archive = Path(temp) / "original.zip"
+        with archive.open("wb") as f:
+            subprocess.run(["gh", "api", f"{BASE}/actions/artifacts/{int(artifact['id'])}/zip"],
+                           check=True, stdout=f)
+        require("sha256:" + sha256(archive) == artifact["digest"], "Invalid Actions artifact")
+        with zipfile.ZipFile(archive) as z:
+            require(z.getinfo("build.json").file_size <= 128 * 1024 and
+                    hashlib.sha256(z.read("build.json")).hexdigest() == manifest,
+                    "Release differs from the original artifact")
 
 
 def feed_changes(current, data, directory):
@@ -167,7 +194,7 @@ def promote(tag, dry_run):
     with tempfile.TemporaryDirectory() as temp:
         directory = Path(temp)
         data = verify_release(tag, directory)
-        check_origin(data["plan"])
+        check_origin(data["plan"], directory)
         head, current = current_channels()
         changes = feed_changes(current, data, directory)
         urls = [f"{RAW}/{k}" for k in changes if k.startswith(("host/", "acr/"))]

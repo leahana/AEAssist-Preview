@@ -124,6 +124,9 @@ if __name__ == "__main__":
     args = cli.parse_args()
     expected = json.loads(os.environ["BUILD_PLAN"]) if "BUILD_PLAN" in os.environ else None
     data = validate(args.directory, expected)
+    if os.environ.get("GITHUB_OUTPUT"):
+        with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as out:
+            print(f"manifest={sha256(args.directory / 'build.json')}", file=out)
     print("Verified", data["plan"]["tag"], data["jobs"])
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as output:
