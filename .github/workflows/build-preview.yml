@@ -1,0 +1,153 @@
+name: Build preview
+run-name: "${{ inputs.mode }} · ${{ inputs.source }} / ${{ inputs.ref }} · ${{ inputs.share && '单次分享' || '仅构建' }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "来源仓库（leahana 或上游 AEAssistDev）"
+        required: true
+        type: choice
+        options: [leahana, upstream]
+      ref:
+        description: "源码分支、标签或提交 SHA。上游可填 latest 选最新正式版"
+        required: true
+        default: main
+        type: string
+      mode:
+        description: "acr 独立职业包 / host 宿主与全部内置 ACR"
+        required: true
+        type: choice
+        options: [acr, host]
+      jobs:
+        description: "仅 acr · 职业目录名，多个用逗号分开（如 SamuraiAI,MachinistAI）"
+        default: SamuraiAI
+        type: string
+      target:
+        description: "仅 acr · 实际安装的宿主，填 latest、v1.8.4 或整包预发布标签"
+        default: latest
+        type: string
+      notes:
+        description: "本次测试要点（公开，单行，不填日志、链接或个人信息）"
+        type: string
+      share:
+        description: "通过检查后发布单次公开预览，固定渠道保持不变"
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: '1'
+  PYTHONUNBUFFERED: '1'
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+
+jobs:
+  resolve:
+    if: github.repository == 'leahana/AEAssist-Preview' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      plan: ${{ steps.resolve.outputs.plan }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Resolve source and target commits
+        id: resolve
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE: ${{ inputs.source }}
+          SOURCE_REF: ${{ inputs.ref }}
+          MODE: ${{ inputs.mode }}
+          JOBS: ${{ inputs.jobs }}
+          TARGET: ${{ inputs.target }}
+          NOTES: ${{ inputs.notes }}
+          SHARE: ${{ inputs.share }}
+        run: python scripts/resolve.py
+
+  build:
+    needs: resolve
+    runs-on: windows-2025
+    timeout-minutes: 35
+    env:
+      BUILD_PLAN: ${{ needs.resolve.outputs.plan }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+      - name: Check preview tooling
+        shell: pwsh
+        run: |
+          Get-Command 7z -ErrorAction Stop
+          python -m unittest discover -s tests -p 'test_*.py'
+          if ($LASTEXITCODE -ne 0) { throw "Control tests failed" }
+          powershell -NoProfile -ExecutionPolicy Bypass -File tests/installer.ps1
+          if ($LASTEXITCODE -ne 0) { throw "Installer tests failed" }
+      - name: Check out pinned source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ fromJSON(needs.resolve.outputs.plan).repo }}
+          ref: ${{ fromJSON(needs.resolve.outputs.plan).sourceSha }}
+          path: source
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out matching simulator
+        if: inputs.mode == 'acr' && fromJSON(needs.resolve.outputs.plan).sourceSha != fromJSON(needs.resolve.outputs.plan).target.sha
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ fromJSON(needs.resolve.outputs.plan).target.repo }}
+          ref: ${{ fromJSON(needs.resolve.outputs.plan).target.sha }}
+          path: runtime
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Build and exercise the actual DLLs
+        run: python scripts/build.py --source source --runtime runtime
+      - name: Verify ZIPs, manifests and hashes
+        run: python scripts/verify.py dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ fromJSON(needs.resolve.outputs.plan).tag }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+
+  publish:
+    needs: [resolve, build]
+    if: inputs.share && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ fromJSON(needs.resolve.outputs.plan).tag }}
+          path: dist/
+          digest-mismatch: error
+      - name: Publish and read back the exact snapshot
+        env:
+          BUILD_PLAN: ${{ needs.resolve.outputs.plan }}
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/distribution.py publish --directory dist

@@ -1,0 +1,44 @@
+name: Promote preview
+run-name: "${{ inputs.dry_run && '预演' || '更新固定源' }} · ${{ inputs.tag }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "已通过单次验收的标签，如 preview-123456789-1"
+        required: true
+        type: string
+      dry_run:
+        description: "仅校验和预览，不改固定订阅。确认后取消勾选再执行"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: preview-channels
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    if: github.repository == 'leahana/AEAssist-Preview' && github.ref == 'refs/heads/main' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Verify release and atomically update selected feeds
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIEW_TAG: ${{ inputs.tag }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: python scripts/distribution.py promote

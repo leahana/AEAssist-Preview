@@ -1,86 +1,56 @@
-# AEAssist ACR 预览测试说明
+# AEAssist Preview
 
-这是用于多职业 ACR 公开预览测试的独立仓库。各职业按包独立更新，请以 AE 外部 ACR 列表中实际显示的版本号与下方对应职业区块说明为准。
+用于临时测试 [leahana/AEAssist](https://github.com/leahana/AEAssist) 和 [AEAssistDev/AEAssist](https://github.com/AEAssistDev/AEAssist) 的独立职业包、宿主、底层和 UI。这里的构建由社区维护，仅供自愿测试。
 
-本页仅供阅读。需要在 AE 中粘贴的**固定订阅链接**如下，请直接复制代码块中的地址：
+**收到单次链接时，请按那一版的说明安装。** 单次链接锁定版本。下方的固定渠道会随测试进度更新。预发布附件、构建记录和说明均公开，请勿提交个人配置或日志。
 
-```text
-https://raw.githubusercontent.com/leahana/AEAssist-Samurai-Preview/main/acr-repo.json
+| 想测试什么 | 入口 | 如何结束 |
+|---|---|---|
+| 单独测试一个或多个职业，保留现有宿主 | [下载助手](https://raw.githubusercontent.com/leahana/AEAssist-Preview/main/Install-AcrPreview.ps1) · [安装步骤](docs/acr-helper.md) | 逐职业执行 `Restore` |
+| 测试完整插件、底层和界面 | [固定整包源](https://raw.githubusercontent.com/leahana/AEAssist-Preview/channels/host/pluginmaster.json) | 保留配置，切回正式源重新安装 |
+| 固定到某次实验 | [单次预发布](https://github.com/leahana/AEAssist-Preview/releases) | 按同类测试的步骤恢复 |
+
+[查看当前渠道和上一个版本](https://github.com/leahana/AEAssist-Preview/blob/channels/index.json) · [发起构建](https://github.com/leahana/AEAssist-Preview/actions/workflows/build-preview.yml) · [更新固定渠道](https://github.com/leahana/AEAssist-Preview/actions/workflows/promote-preview.yml)
+
+## 独立 ACR
+
+先确认已安装的 **AE 四段版本** 和 **数据根目录**。例如正式版 1.8.4 对应 1.8.4.0。独立包只用于指定版本。没有对应清单时先联系测试发起人，不要改版本号强装。
+
+脱战并停用 AE。把下载并检查过的 `Install-AcrPreview.ps1` 保存到本地，打开 Windows PowerShell 5.1 或 PowerShell 7，进入脚本目录。以下路径、版本和职业按实际替换。
+
+```powershell
+$data = 'D:\实际路径\pluginConfigs\AEAssist4'
+.\Install-AcrPreview.ps1 -Action Install -Job SamuraiAI -Target 1.8.4.0 -DataRoot $data
+.\Install-AcrPreview.ps1 -Action Status -Job SamuraiAI -DataRoot $data
 ```
 
-## 安装、更新与回退
+重新启用 AE，确认加载路径为 `<数据根>\ACR\SamuraiAI\SamuraiAI.dll`。测试多个职业时分别安装。安装其他版本、离线安装及备份位置见[助手说明](docs/acr-helper.md)。如不使用脚本，先将原同名目录完整备份到 ACR 外，核对预发布的 SHA-256 后，把 ZIP 里的职业目录解压进实际数据根下的 `ACR`。
 
-请在**脱战状态**下打开 AE，进入 **战斗循环 → 外部 ACR**：
+## 整包和 UI
 
-- **首次安装**：粘贴上方固定订阅链接 → 点击**添加并探查** → 选择下方需要测试的职业包下载安装。
-- **常规更新**：已添加过本仓库时，点击刷新，选择目标职业包更新，并确认当前安装版本与下方对应职业区块一致。
-- **回退后刷新更新**：预览渠道回退同样会发布一个新的**递增版本号**来指向目标旧包；看到某职业区标注已回退时，同样在脱战状态下点击刷新并更新到该区标注的新版本号，即可恢复为目标旧包。
+正式版和预览版共用 `InternalName=AEAssist4`、配置和用户数据，不能同时加载。先备份配置与自定义数据。**同名外部 ACR 优先于内置包**，整包测试前先还原独立包。
 
-## 已上架职业测试说明
-
-<!-- acr-preview:jobs:start -->
-<!-- acr-preview:job:SamuraiAI:start -->
-### 武士（SamuraiAI）
-
-- **包名**：`AEAssist.ACR.SamuraiAI`（列表项：`SamuraiAI`）
-- **当前安装版本**：`0.0.3`（面向 AE 正式宿主 `1.4.2`）
-- **包说明**：武士心眼诊断版（含心眼诊断日志）
-
-本包为武士心眼诊断测试专用预览包，内置心眼诊断日志记录，便于结合战斗日志排查心眼 / 天眼通触发情况。
-
-**测试观察点**：
-
-1. 切换到武士并正常运行 ACR。
-2. 开启**自动减伤**（高等级时「心眼」会变为「天眼通」）。
-3. **无需开启 Debug**。
-4. 找你熟悉、带有全屏团伤机制的 Boss 正常打几场即可。
-5. 测试时尽量**不要手动按心眼**，也**不要为了触发心眼去硬吃本来能躲开的伤害**。
-6. 留意以下情况（如果表现正常也请一起发来）：
-   - 该开时没开
-   - 开得太早或太晚
-   - 没有明显伤害却误开了
-   - 影响了正常输出节奏
-
-**专项反馈提示**：发日志时建议额外注明 `副本 / Boss`、`大概时间`、`心眼表现`、`是否手动`。
-<!-- acr-preview:job:SamuraiAI:end -->
-<!-- acr-preview:jobs:end -->
-
-## 打包日志与私发
-
-打完后请**脱战立即**在游戏聊天框输入：
+1. 脱战停用 AE。首次换源时，停用其他 AEAssist4 来源，保留配置卸载已装插件。
+2. 在 `/xlsettings` → 实验性 → 自定义插件库添加下面的固定源。若只参加单次测试，改用对应预发布页面的 `pluginmaster.json` 地址。
+3. 在 `/xlplugins` 刷新并安装 **AEAssist4 · 临时测试版**。检查版本与测试说明是否匹配。同一固定源后续可刷新升级。
 
 ```text
-/ae log 3
+https://raw.githubusercontent.com/leahana/AEAssist-Preview/channels/host/pluginmaster.json
 ```
 
-这会打包最近 3 场战斗日志并自动定位到文件。确认压缩包内容没问题后，请直接把 **ZIP 文件私发**给邀请你测试的人：
+## Restore
 
-- **无需解压**
-- **不要发到公开 Issue**
-- **不要打包整个日志目录**
+**还原独立包**。停用 AE 后，在脚本目录用此前相同的数据根和职业执行下面的命令。原来有外部包时恢复该目录，否则移出整个预览目录，由内置包接管。手动安装的用户请移出整个测试目录，再还原备份。
 
-如果输入命令没有反应，可以改用界面操作（兜底）：
-
-`/ae config` → **战斗日志** → **打包最近 10 场战斗日志**
-
-## 反馈模板
-
-发日志时可以顺手附下面几项（时间记不清也没关系）：
-
-```text
-职业 / 当前版本：
-副本 / Boss：
-大概时间：
-异常或观察表现：
-是否手动干预：
+```powershell
+.\Install-AcrPreview.ps1 -Action Restore -Job SamuraiAI -DataRoot $data
 ```
 
-例子：
+**恢复正式版**。停用插件和测试源，保留配置卸载测试版。启用[上游正式源](https://github.com/AEAssistDev/AEAssist/releases/latest/download/pluginmaster.json)，刷新并重新安装正式版。按需恢复此前的配置备份。切换安装地址或降级时需要重新安装，不能只改下载链接。
 
-```text
-职业 / 当前版本：武士 / 0.0.3
-副本 / Boss：极某某 / P2 全屏 AoE
-大概时间：开场约 1 分半
-异常或观察表现：第二次团伤没开；其他几次正常
-是否手动干预：没有手动
-```
+## 维护和反馈
+
+- [构建参数、职业清单、发布验证和本地复现](docs/maintainer.md)
+- 反馈时附上测试标签、职业、插件版本、发生时间、场景、预期和实际行为。日志仅在确认内容后私发给邀请者。
+- 原 `AEAssist-Samurai-Preview` 已原地改名。[旧 1.4.2 外部包](docs/legacy-acr.md) 和 [1.7.0.3 武士整包](https://github.com/leahana/AEAssist-Preview/tree/host-preview) 冻结保留，旧源不会自动加入通用测试。
+- 源码授权及再分发说明见 [LICENSE](LICENSE)。

@@ -1,0 +1,16 @@
+# Local workspaces, logs and packages
+.work/
+dist/
+artifacts/
+__pycache__/
+*.pyc
+*.log
+*.zip
+*.7z
+*.dll
+*.pdb
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store

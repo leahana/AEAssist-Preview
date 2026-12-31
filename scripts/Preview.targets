@@ -1,0 +1,25 @@
+<Project>
+  <!-- 只调宿主第四段，保持宿主契约、职业库及其他组件的程序集标识。 -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'AEAssist4' And '$(PreviewVersion)' != ''">
+    <AssemblyVersion>$(PreviewVersion)</AssemblyVersion>
+    <FileVersion>$(PreviewVersion)</FileVersion>
+  </PropertyGroup>
+
+  <!-- 只替换旧版本模拟器的测试替身，产品 DLL 和源码工作树均不改动。 -->
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'AEAssist4.Simulator.Mocks' And '$(PreviewMock)' != ''">
+    <Compile Remove="WorldGameObject.cs" />
+    <Compile Include="$(PreviewMock)" Link="WorldGameObject.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'AEAssist4.Simulator' And '$(PreviewUiSuite)' != ''">
+    <Compile Remove="Automation\Suites\MainWindowAndHostModulesSuite.cs" />
+    <Compile Include="$(PreviewUiSuite)" Link="Automation\Suites\MainWindowAndHostModulesSuite.cs" />
+  </ItemGroup>
+
+  <!-- 单职业包和共享库必须针对指定安装包编译，不能误用来源分支的新接口。 -->
+  <ItemGroup Condition="'$(PreviewHostDir)' != '' And ('$(MSBuildProjectName)' == 'AEAssist4.ACR.Common' Or $(MSBuildProjectName.StartsWith('AEAssist.ACR.')))">
+    <ProjectReference Remove="..\..\..\src\AEAssist4.CombatRoutine.Contracts\AEAssist4.CombatRoutine.Contracts.csproj;..\..\..\src\AEAssist4.Jobs\AEAssist4.Jobs.csproj;..\..\..\src\AEAssist4.ImGuiEx\AEAssist4.ImGuiEx.csproj" />
+    <Reference Include="AEAssist4.CombatRoutine.Contracts" HintPath="$(PreviewHostDir)\AEAssist4.CombatRoutine.Contracts.dll" Private="false" />
+    <Reference Include="AEAssist4.Jobs" HintPath="$(PreviewHostDir)\AEAssist4.Jobs.dll" Private="false" />
+    <Reference Include="AEAssist4.ImGuiEx" HintPath="$(PreviewHostDir)\AEAssist4.ImGuiEx.dll" Private="false" />
+  </ItemGroup>
+</Project>
