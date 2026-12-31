@@ -75,10 +75,29 @@ python -X utf8 scripts/build.py --source $source --origin leahana --mode host --
 python -X utf8 scripts/verify.py dist/host
 ```
 
-本地模式不会发布或更新渠道。输出目录必须尚不存在。`--ui-report` 启用 OpenGL 3.3 离屏主窗口测试，报告保存在指定目录。也可用匹配的模拟器测试已下载的可信整包及其完整附件。
+本地模式不会发布或更新渠道。输出目录必须尚不存在。`--ui-report` 启用 OpenGL 3.3 离屏主窗口测试，报告保存在指定目录。
+
+## 直接复测云端整包的 UI
+
+将可信预发布的全部附件放进同一个新目录，或下载并解压 Actions 的整包产物。保留其中的 `AEAssist4.zip` 不解压。下例从预发布下载，`$source` 指向已检出 `build.json` 内 `plan.sourceSha` 的 AE 本地副本，运行前先核对来源。
+
+```powershell
+gh release download preview-52961399408-1 -R leahana/AEAssist-Preview -D dist/review
+python -X utf8 tests/ui.py dist/review --source $source --suite host --out artifacts/review-host
+python -X utf8 tests/ui.py dist/review --source $source --suite combat --out artifacts/review-combat
+```
+
+`--source` 在临时目录编译对应的模拟器，保留旧版模拟器需要的兼容处理。实际运行用下载包里的宿主 DLL、界面 DLL 和内置职业。默认获取锁定的 Dalamud 依赖。已有本地依赖时可加 `--sdk $sdk`，若哈希与构建记录不同会提示。输出的 `report.html` 含截图和检查结果。
+
+如已有同一提交编出的、适配当前测试的模拟器，可直接传 `--simulator` 跳过编译。该方式沿用现成模拟器的测试逻辑，复测旧版时建议使用 `--source`。
 
 ```powershell
 python -X utf8 tests/ui.py dist/host --simulator "$source\Output\Release\Simulator" --suite combat --out artifacts/combat
+```
+
+## 工具回归检查
+
+```powershell
 python -X utf8 -m unittest discover -s tests -p 'test_*.py'
 powershell -NoProfile -ExecutionPolicy Bypass -File tests/installer.ps1
 pwsh -NoProfile -File tests/installer.ps1
