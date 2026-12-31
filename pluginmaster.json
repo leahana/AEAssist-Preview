@@ -6,7 +6,7 @@
     "AssemblyVersion": "1.7.0.3",
     "Description": "测试武士心眼和天眼通的实伤学习、牵制接续与诊断日志。单测自保时请开启「自动减伤」，关闭「天眼剑气」。保留 1.7.0.2 的机工士调整和卡顿修复。请勿与正式版同时启用。",
     "Punchline": "测试武士心眼和天眼通，日志可区分自保与赚剑气。",
-    "RepoUrl": "https://github.com/leahana/AEAssist-Samurai-Preview/tree/host-preview",
+    "RepoUrl": "https://github.com/leahana/AEAssist-Preview/tree/host-preview",
     "IconUrl": "https://raw.githubusercontent.com/AEAssistDev/AEAssist/main/src/AEAssist4/images/icon.png",
     "ApplicableVersion": "any",
     "DalamudApiLevel": 15,
@@ -21,9 +21,9 @@
     "CanUnloadAsync": false,
     "LoadPriority": 0,
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/leahana/AEAssist-Samurai-Preview/3d9bd168d038d734224d23a793ab27db9e81d213/AEAssist4.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/leahana/AEAssist-Samurai-Preview/3d9bd168d038d734224d23a793ab27db9e81d213/AEAssist4.zip",
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/leahana/AEAssist-Samurai-Preview/3d9bd168d038d734224d23a793ab27db9e81d213/AEAssist4.zip",
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/leahana/AEAssist-Preview/3d9bd168d038d734224d23a793ab27db9e81d213/AEAssist4.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/leahana/AEAssist-Preview/3d9bd168d038d734224d23a793ab27db9e81d213/AEAssist4.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/leahana/AEAssist-Preview/3d9bd168d038d734224d23a793ab27db9e81d213/AEAssist4.zip",
     "LastUpdate": 1798463080,
     "Changelog": "适配武士心眼和天眼通的实伤学习、牵制接续与诊断日志。单独测试自保时，请打开「自动减伤」并关闭「天眼剑气」。保留机工士改动和卡顿修复。"
   }

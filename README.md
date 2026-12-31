@@ -1,15 +1,17 @@
 # AEAssist4 武士测试版 1.7.0.3
 
+> 本分支冻结在 1.7.0.3，只保留原武士测试包。新测试请查看 [AEAssist-Preview 使用说明](https://github.com/leahana/AEAssist-Preview)。原订阅不会切换到通用测试版。
+
 这一版测试武士心眼和天眼通的自保与诊断，保留 1.7.0.2 的[机工士调整](https://github.com/AEAssistDev/AEAssist/pull/318)及切换职业、进出副本和打开「副本流程」的卡顿修复。首次加载仍可能短暂停顿。
 
-## 更新
+## 历史测试源
 
 已订阅这个测试源的朋友，脱战后在 `/xlplugins` 刷新，选择「AEAssist4 · 武士测试版」并更新到 **1.7.0.3**。武士已随插件打包，无需另装职业包。
 
 首次使用请先备份配置。正式版和测试版共用插件标识 `AEAssist4`，请暂时停用正式源，避免同时启用两个版本。在 `/xlsettings` 的「实验性 → 自定义插件库」中添加下面的地址并保存，再到 `/xlplugins` 安装。
 
 ```text
-https://raw.githubusercontent.com/leahana/AEAssist-Samurai-Preview/host-preview/pluginmaster.json
+https://raw.githubusercontent.com/leahana/AEAssist-Preview/host-preview/pluginmaster.json
 ```
 
 ## 单独测试心眼自保
@@ -25,7 +27,7 @@ https://raw.githubusercontent.com/leahana/AEAssist-Samurai-Preview/host-preview/
 
 测试后可恢复自己的开关设置，停用测试版及测试源，再启用正式源。若正式版版本号较低，可能需要保留设置后重新安装正式版。不要删除插件配置目录。
 
-[固定版本下载](https://raw.githubusercontent.com/leahana/AEAssist-Samurai-Preview/3d9bd168d038d734224d23a793ab27db9e81d213/AEAssist4.zip) · [许可说明](LICENSE)
+[固定版本下载](https://raw.githubusercontent.com/leahana/AEAssist-Preview/3d9bd168d038d734224d23a793ab27db9e81d213/AEAssist4.zip) · [许可说明](LICENSE)
 
 SHA-256
 
